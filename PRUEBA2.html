@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silva Spes Librorum</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --beige:#f4efe6;
+    --marron:#4b3425;
+    --verde:#5f7c65;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Montserrat', sans-serif;
+    background:var(--beige);
+    color:#333;
+}
+
+h1,h2,h3{
+    font-family:'Cormorant Garamond', serif;
+    letter-spacing:1px;
+}
+
+section{
+    padding:90px 10%;
+}
+
+.hero{
+    height:100vh;
+    background:url("PORTADA.jpg") center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{font-size:4rem;}
+.hero p{font-size:1.2rem;margin-top:20px;}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.map-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.map-grid img{
+    width:100%;
+    border-radius:10px;
+}
+
+.interactive-section{
+    transition:0.5s;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    position:relative;
+}
+
+.overlay{
+    background:rgba(255,255,255,0.55);
+    padding:40px;
+    border-radius:15px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.price{
+    color:var(--verde);
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.curioso{
+    background:var(--marron);
+    color:white;
+    text-align:center;
+    padding:70px 10%;
+}
+
+footer{
+    background:#2f2218;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+<h1>Silva Spes Librorum</h1>
+<p>El Bosque de la Esperanza de los Libros</p>
+<p>Aquí, entre raíces antiguas y páginas abiertas, puedes ser parte de tu propia historia.</p>
+</div>
+</section>
+
+<!-- UBICACIÓN -->
+<section style="background:#ffffff;">
+<div style="max-width:900px; margin:auto; text-align:center;">
+<h2 style="font-size:2.8rem; margin-bottom:25px;">Dónde estamos</h2>
+
+<p style="font-size:1.2rem; line-height:1.8;">
+En el corazón de Ville-Haute, en la Ciudad de Luxemburgo, 
+entre calles antiguas y plazas llenas de historias, se encuentra nuestra cafebrería.
+</p>
+
+<p style="margin-top:20px; font-size:1.1rem; line-height:1.8;">
+Rodeada de arquitectura histórica y espacios culturales, 
+Silva Spes Librorum es un refugio literario en medio del movimiento urbano.
+</p>
+
+<div style="margin-top:40px; font-weight:500; color:#5f7c65;">
+Ville-Haute · Ciudad de Luxemburgo · Luxemburgo
+</div>
+</div>
+</section>
+
+<!-- MAPAS -->
+<section>
+<div class="section-title"><h2>Mapa del Lugar</h2></div>
+<div class="map-grid">
+<div>
+<h3>Planta Baja</h3>
+<img src="MAPA-PLANTA-BAJA.jpg">
+</div>
+<div>
+<h3>Segundo Piso</h3>
+<img src="MAPA-SEGUNDO-PISO.jpg">
+</div>
+</div>
+</section>
+
+<!-- CAFETERÍA -->
+<section id="cafeteria" class="interactive-section">
+<div class="overlay">
+<div class="section-title"><h2>Cafetería del Bosque</h2></div>
+
+<div class="product-grid">
+
+<div class="card" onclick="cambiarFondo('cafeteria','bebida1.jpg')">
+<h3>Primavera de Tinta</h3>
+<p>Latte con vainilla y pétalos.</p>
+<div class="price">€4.90</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','bebida2.jpg')">
+<h3>Brisa de Otoño</h3>
+<p>Café con canela y caramelo.</p>
+<div class="price">€5.20</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','bebida3.jpg')">
+<h3>Luz de Invierno</h3>
+<p>Chocolate blanco con nuez.</p>
+<div class="price">€5.00</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','bebida4.jpg')">
+<h3>Susurro del Bosque</h3>
+<p>Cold brew con almendra.</p>
+<div class="price">€5.40</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','bebida5.jpg')">
+<h3>Verano Escondido</h3>
+<p>Smoothie frutos rojos.</p>
+<div class="price">€5.30</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','bebida6.jpg')">
+<h3>Niebla de la Mañana</h3>
+<p>Té blanco con miel.</p>
+<div class="price">€4.50</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','alimento1.jpg')">
+<h3>Pan de Raíces Antiguas</h3>
+<p>Pan artesanal dulce.</p>
+<div class="price">€3.50</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','alimento2.jpg')">
+<h3>Pastel Esperanza</h3>
+<p>Vainilla y frutos del bosque.</p>
+<div class="price">€4.80</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','alimento3.jpg')">
+<h3>Croissant del Guardián</h3>
+<p>Hojaldre con crema.</p>
+<div class="price">€3.20</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('cafeteria','alimento4.jpg')">
+<h3>Tarta de Luna Clara</h3>
+<p>Cheesecake cremoso.</p>
+<div class="price">€5.60</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- NOVEDADES -->
+<section id="novedades" class="interactive-section">
+<div class="overlay">
+<div class="section-title"><h2>Novedades del Mes</h2></div>
+
+<div class="product-grid">
+
+<div class="card" onclick="cambiarFondo('novedades','onyx.jpg')">
+<h3>Onyx Storm</h3>
+<p>Rebecca Yarros</p>
+<div class="price">€24.90</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('novedades','alas.jpg')">
+<h3>Una corte de alas y ruina</h3>
+<p>Sarah J. Maas</p>
+<div class="price">€26.90</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('novedades','sirphillip.jpg')">
+<h3>A Sir Phillip, con amor</h3>
+<p>Julia Quinn</p>
+<div class="price">€23.00</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('novedades','binding13.jpg')">
+<h3>Binding 13</h3>
+<p>Chloe Walsh</p>
+<div class="price">€21.90</div>
+</div>
+
+<div class="card" onclick="cambiarFondo('novedades','neruda.jpg')">
+<h3>Veinte poemas de amor y una canción desesperada</h3>
+<p>Pablo Neruda</p>
+<div class="price">€18.00</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- MERCH -->
+<section id="merch" class="interactive-section">
+<div class="overlay">
+<div class="section-title"><h2>Merch</h2></div>
+
+<div class="product-grid">
+<div class="card" onclick="cambiarFondo('merch','tote.jpg')">Tote<div class="price">€18</div></div>
+<div class="card" onclick="cambiarFondo('merch','taza.jpg')">Taza<div class="price">€14</div></div>
+<div class="card" onclick="cambiarFondo('merch','iman.jpg')">Imán<div class="price">€6</div></div>
+<div class="card" onclick="cambiarFondo('merch','separador.jpg')">Separador<div class="price">€4</div></div>
+<div class="card" onclick="cambiarFondo('merch','playera.jpg')">Playera<div class="price">€25</div></div>
+<div class="card" onclick="cambiarFondo('merch','sticker.jpg')">Sticker<div class="price">€5</div></div>
+<div class="card" onclick="cambiarFondo('merch','libreta.jpg')">Libreta<div class="price">€12</div></div>
+</div>
+
+</div>
+</section>
+
+<!-- DATO CURIOSO -->
+<section class="curioso">
+<h2>Dato curioso</h2>
+<p>¿Sabías que en esta cafebrería vive un gato guardián?  
+Se dice que protege las historias y aparece cuando alguien encuentra el libro que necesitaba.</p>
+</section>
+
+<footer>
+<p>No es solo una cafebrería. Es un bosque donde puedes existir sin miedo.</p>
+</footer>
+
+<script>
+function cambiarFondo(seccion, imagen){
+    document.getElementById(seccion).style.backgroundImage = "url('" + imagen + "')";
+}
+</script>
+
+</body>
+</html>
